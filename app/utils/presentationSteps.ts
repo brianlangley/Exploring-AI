@@ -24,9 +24,9 @@ export type StepId
     | 'further'
     | 'end'
 
-// Panel: what HTML shows next to the 3D. caption = short history card, section = full content panel,
+// Panel: what HTML shows next to the 3D. section = full content panel,
 // screen = the mock computer on the 3D monitor, none = only the 3D.
-export type StepPanel = 'none' | 'caption' | 'section' | 'screen'
+export type StepPanel = 'none' | 'section' | 'screen'
 
 export interface CameraPose {
   position: [number, number, number]
@@ -61,15 +61,18 @@ function at(world: StageWorld, position: [number, number, number], target: [numb
   }
 }
 
+// Extra steps for a cyber security audience. The padlock in the top bar hides them.
+export const SECURITY_STEPS: StepId[] = ['enigma', 'ps3', 'security', 'injection', 'quantum']
+
 export const PRESENTATION_STEPS: PresentationStep[] = [
   { id: 'intro', slug: 'intro', world: 'room', panel: 'none', camera: at('room', [-2.0, 1.45, 4.3], [0, 1.05, 0]) },
   { id: 'enigma', slug: 'enigma', world: 'road', panel: 'section', camera: at('road', [1.1, 3.6, 19.5], [0, 0.65, 16]), light: 0.15 },
-  { id: 'y1950', slug: '1950', world: 'road', panel: 'caption', camera: at('road', [2.2, 2.0, 4.4], [0, 1.1, 0]) },
-  { id: 'y1966', slug: '1966-1997', world: 'road', panel: 'caption', camera: at('road', [1.5, 3.0, -9.5], [0, 1.3, -17]) },
-  { id: 'ps3', slug: 'playstation', world: 'ps3', panel: 'section', camera: at('ps3', [0.9, 2.3, 5.8], [0, 1.25, -3]) },
-  { id: 'y2012', slug: '2012', world: 'road', panel: 'caption', camera: at('road', [2.6, 2.4, -25.6], [0, 1.3, -30]) },
-  { id: 'y2022', slug: '2022', world: 'road', panel: 'caption', camera: at('road', [1.8, 4.2, -37], [0, 0.6, -58]) },
-  { id: 'y2026', slug: '2026', world: 'desk', panel: 'caption', camera: at('desk', [7, 4.5, 6], [0, 1.8, 0]) },
+  { id: 'y1950', slug: '1950', world: 'road', panel: 'section', camera: at('road', [2.2, 1.8, 4.4], [0, 0.65, 0]) },
+  { id: 'y1966', slug: '1966-1997', world: 'road', panel: 'section', camera: at('road', [1.5, 3.0, -9.5], [0, 1.3, -17]) },
+  { id: 'ps3', slug: 'playstation', world: 'ps3', panel: 'section', camera: at('ps3', [1.2, 2.5, 5.4], [0, 1.15, -0.6]), light: 0.06 },
+  { id: 'y2012', slug: '2012', world: 'road', panel: 'section', camera: at('road', [2.6, 2.4, -25.6], [0, 1.3, -30]) },
+  { id: 'y2022', slug: '2022', world: 'road', panel: 'section', camera: at('road', [1.8, 4.2, -37], [0, 0.6, -58]) },
+  { id: 'y2026', slug: '2026', world: 'desk', panel: 'section', camera: at('desk', [7, 4.5, 6], [0, 1.8, 0]) },
   { id: 'what', slug: 'wat-is-het', world: 'desk', panel: 'section', camera: at('desk', [3.6, 3.0, 3.2], [-0.2, 1.8, 0.4]) },
   { id: 'device', slug: 'jouw-computer', world: 'desk', panel: 'section', camera: at('desk', [2.6, 2.5, 0.4], [-0.1, 1.9, -2.1]) },
   { id: 'models', slug: 'modellen', world: 'desk', panel: 'section', camera: at('desk', [3.0, 2.5, 1.8], [-0.3, 2.1, 0.6]) },

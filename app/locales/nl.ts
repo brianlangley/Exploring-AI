@@ -183,34 +183,152 @@ export const nl: Messages = {
     },
   },
 
-  // Presentatiestap tussen 1997 en 2012: de kamer vol PlayStations.
-  ps3: {
-    eyebrow: '2008–2010 · PlayStation 3',
-    title: 'Een supercomputer van spelcomputers',
-    intro: 'Elke console in deze kamer staat voor een echte. In 2010 koppelde het onderzoekslab van de Amerikaanse luchtmacht 1.760 PlayStation 3\'s tot één supercomputer: het Condor Cluster.',
-    stats: [
-      { value: '1.760', label: 'PlayStation 3\'s' },
-      { value: '168', label: 'grafische processors' },
-      { value: '$ 2 miljoen', label: 'ongeveer, veel minder dan een vergelijkbare supercomputer' },
-    ],
-    how: {
-      title: 'Hoe werkt dat?',
-      points: [
-        'De Cell-chip van de PS3 was gemaakt voor games: heel goed in veel sommen tegelijk.',
-        'Knip één enorme taak in duizenden kleine stukjes en geef elke console een stukje.',
-        'Gewone servers delen het werk uit via het netwerk en voegen de antwoorden weer samen.',
-        'De luchtmacht gebruikte het voor scherpere radarbeelden, patroonherkenning en AI-onderzoek.',
+  // Presentatiestappen 1950 tot en met 2026: allemaal dezelfde kaart (HistorySection).
+  history: {
+    y1950: {
+      eyebrow: '1950 · De Turingtest',
+      title: 'Kunnen machines denken?',
+      intro: 'Vijf jaar na de oorlog stelt codebreker Alan Turing een nieuwe vraag. Computers programmeer je dan nog door kabels in een bord te steken, zoals het bord dat je hier ziet.',
+      stats: [
+        { value: '5 minuten', label: 'vragen stellen, getypt, zonder te zien wie antwoordt' },
+        { value: '30%', label: 'van de juryleden misleid: dat verwachtte Turing binnen zo\'n vijftig jaar' },
+        { value: '73%', label: 'wees in een onderzoek uit 2025 GPT-4.5 aan als de mens' },
       ],
+      how: {
+        title: 'Hoe werkt de test?',
+        points: [
+          'Een jurylid chat via tekst met een mens en met een machine.',
+          'Het jurylid mag alles vragen en zegt daarna wie de mens is.',
+          'Zit het jurylid er vaak naast, dan slaagt de machine.',
+          'De test meet dus niet of een machine denkt, alleen of hij menselijk overkomt.',
+        ],
+      },
+      cards: [
+        { title: 'Dezelfde test bewaakt websites', text: '"Ik ben geen robot" is de Turingtest omgekeerd: een computer controleert of jij een mens bent. Daar staat de T in CAPTCHA voor. AI wordt steeds beter in het oplossen ervan.' },
+        { title: 'Slagen voor de test is ook oplichting', text: 'Een machine die doorgaat voor een mens, kan ook doorgaan voor je bank, je baas of je vriend. Een nepmail herkende je vroeger vaak aan taalfouten. Die aanwijzing verdwijnt.' },
+      ],
+      lesson: 'Je moeder belt: ze zit in de problemen en heeft nu geld nodig. Het klinkt precies als haar, maar het kan een AI-kopie van haar stem zijn. Hang op en bel haar op het nummer dat je al had.',
     },
-    hack: {
-      title: 'Twee jaar eerder: 200 PS3\'s tegen het slotje in je browser',
-      text: 'In 2008 gebruikte een internationaal team, met onderzoekers van het CWI in Amsterdam en de TU Eindhoven, ongeveer 200 PS3\'s om MD5 aan te vallen, een verouderde manier om een digitale vingerafdruk te maken. Ze maakten een valse certificaatuitgever die browsers vertrouwden, en hadden zich kunnen voordoen als elke website, ook banken. Ze maakten hem expres verlopen en meldden het. Daarna stapten de certificaatbedrijven van MD5 af.',
+    y1966: {
+      eyebrow: '1966–1997 · ELIZA en Deep Blue',
+      title: 'AI had een kamer vol machines nodig',
+      intro: 'In 1966 praat ELIZA, de eerste chatbot, terug op een terminal. In 1997 verslaat supercomputer Deep Blue wereldkampioen schaken Garry Kasparov.',
+      stats: [
+        { value: '1966', label: 'ELIZA, gemaakt door Joseph Weizenbaum van MIT' },
+        { value: '200 miljoen', label: 'schaakstellingen per seconde voor Deep Blue' },
+        { value: '3,5 – 2,5', label: 'Deep Blue tegen Kasparov, mei 1997' },
+      ],
+      how: {
+        title: 'Hoe werkten ze?',
+        points: [
+          'Allebei volgden ze regels die mensen hadden geschreven. Ze leerden niet zelf, zoals AI nu doet.',
+          'ELIZA zocht naar trefwoorden en maakte van je eigen zin een vraag.',
+          'Deep Blue rekende enorm veel zetten vooruit en koos de beste.',
+          'Elk kon één ding. Deep Blue kon niet chatten en ELIZA kon niet schaken.',
+        ],
+      },
+      cards: [
+        { title: 'Mensen vertelden ELIZA hun geheimen', text: 'Weizenbaum schreef dat zijn secretaresse wist dat het maar een programma was, en hem toch vroeg de kamer uit te gaan om er alleen mee te praten. We vertrouwen snel iets dat terugpraat. Dat heet nu het ELIZA-effect.' },
+        { title: '1988: de eerste grote internetworm', text: 'Student Robert Morris liet een programma los dat zichzelf van computer naar computer kopieerde, onder meer door zwakke wachtwoorden te raden. Het raakte naar schatting 6.000 machines, ongeveer een tiende van het internet van toen. Het leidde tot de eerste veroordeling voor een zwaar misdrijf onder de Amerikaanse wet tegen computermisdaad uit 1986.' },
+      ],
+      lesson: 'Te snel vertrouwen en zwakke wachtwoorden: beide problemen zijn ouder dan het web, en geen van beide is opgelost.',
     },
-    twist: {
-      title: 'Toen kwam er een update',
-      text: 'In april 2010 haalde Sony de optie weg om Linux te installeren, met beveiliging als reden. Consoles die Linux moesten draaien konden de update niet meer nemen, en kapotte exemplaren werden lastig te vervangen.',
+    ps3: {
+      eyebrow: '2008–2010 · PlayStation 3',
+      title: 'Een supercomputer van spelcomputers',
+      intro: 'Elke console in deze kamer staat voor een echte. In 2010 koppelde het onderzoekslab van de Amerikaanse luchtmacht 1.760 PlayStation 3\'s tot één supercomputer: het Condor Cluster.',
+      stats: [
+        { value: '1.760', label: 'PlayStation 3\'s' },
+        { value: '168', label: 'grafische processors' },
+        { value: '$ 2 miljoen', label: 'ongeveer, veel minder dan een vergelijkbare supercomputer' },
+      ],
+      how: {
+        title: 'Hoe werkt dat?',
+        points: [
+          'De Cell-chip van de PS3 was gemaakt voor games: heel goed in veel sommen tegelijk.',
+          'Knip één enorme taak in duizenden kleine stukjes en geef elke console een stukje.',
+          'Gewone servers delen het werk uit via het netwerk en voegen de antwoorden weer samen.',
+          'De luchtmacht gebruikte het voor scherpere radarbeelden, patroonherkenning en AI-onderzoek.',
+        ],
+      },
+      cards: [
+        { title: 'Twee jaar eerder: 200 PS3\'s tegen het slotje in je browser', text: 'In 2008 gebruikte een internationaal team, met onderzoekers van het CWI in Amsterdam en de TU Eindhoven, ongeveer 200 PS3\'s om MD5 aan te vallen, een verouderde manier om een digitale vingerafdruk te maken. Ze maakten een valse certificaatuitgever die browsers vertrouwden, en hadden zich kunnen voordoen als elke website, ook banken. Ze maakten hem expres verlopen en meldden het. Daarna stapten de certificaatbedrijven van MD5 af.' },
+        { title: 'Toen kwam er een update', text: 'In april 2010 haalde Sony de optie weg om Linux te installeren, met beveiliging als reden. Consoles die Linux moesten draaien konden de update niet meer nemen, en kapotte exemplaren werden lastig te vervangen.' },
+      ],
+      lesson: 'Twee lessen: rekenkracht wordt ook voor aanvallers goedkoper, en bouw je op het product van een ander, dan is hun update jouw risico.',
     },
-    lesson: 'Twee lessen: rekenkracht wordt ook voor aanvallers goedkoper, en bouw je op het product van een ander, dan is hun update jouw risico.',
+    y2012: {
+      eyebrow: '2012 · AlexNet',
+      title: 'Computers leren zien',
+      intro: 'AlexNet wint met grote voorsprong een wedstrijd in beeldherkenning. Het geheim: een neuraal netwerk, getraind op videokaarten (GPU\'s) die voor games zijn gemaakt. Sindsdien draait AI op grafische chips.',
+      stats: [
+        { value: '2', label: 'gewone videokaarten voor games' },
+        { value: '15,3%', label: 'fouten, tegen 26,2% voor de nummer twee' },
+        { value: '60 miljoen', label: 'instellingen (parameters) die het netwerk zelf leerde' },
+      ],
+      how: {
+        title: 'Waarom videokaarten?',
+        points: [
+          'Een game berekent miljoenen pixels tegelijk. Een neuraal netwerk heeft ook heel veel kleine sommen tegelijk nodig.',
+          'Niemand schreef regels voor "dit is een kat". Het netwerk zag ruim een miljoen voorbeeldfoto\'s.',
+          'Na elke fout paste het zijn instellingen een beetje aan, vijf tot zes dagen lang.',
+          'Dit idee is nog steeds de basis van ChatGPT en van de modellen in LM Studio.',
+        ],
+      },
+      cards: [
+        { title: 'Dezelfde kaarten kraken wachtwoorden', text: 'Ook in december 2012 liet een onderzoeker een systeem met 25 videokaarten zien dat 350 miljard wachtwoorden per seconde probeerde. Elk mogelijk Windows-wachtwoord van 8 tekens (op de gebruikelijke manier opgeslagen) was in ongeveer 5,5 uur te proberen.' },
+        { title: 'Zien is niet begrijpen', text: 'Een paar stickers op een stopbord waren genoeg om een testnetwerk een snelheidsbord te laten zien, toonden onderzoekers in 2017. Mensen zien gewoon nog steeds een stopbord.' },
+      ],
+      lesson: 'Rekenkracht werkt voor beide kanten. Gebruik een lang wachtwoord en een tweede stap bij het inloggen: lengte wint van videokaarten.',
+    },
+    y2022: {
+      eyebrow: '2022 · ChatGPT',
+      title: 'AI wordt groot, in de cloud',
+      intro: 'Op 30 november 2022 verschijnt ChatGPT. Iedereen met een browser kan ineens AI gebruiken. Het model draait in het datacenter van een ander, dus jouw tekst reist mee.',
+      stats: [
+        { value: '2 maanden', label: 'tot ongeveer 100 miljoen gebruikers per maand (schatting van bank UBS)' },
+        { value: '0', label: 'dingen om te installeren: een browser is genoeg' },
+        { value: '100%', label: 'van je vraag gaat naar de computer van een ander' },
+      ],
+      how: {
+        title: 'Wat gebeurt er met je vraag?',
+        points: [
+          'Je tekst gaat versleuteld over het internet naar een datacenter.',
+          'Daar voorspelt een groot model het antwoord, stukje voor stukje.',
+          'De aanbieder kan je tekst lezen, en zijn regels bepalen hoe lang die bewaard blijft.',
+          'Afhankelijk van je instellingen mag hij er ook nieuwe modellen mee trainen.',
+        ],
+      },
+      cards: [
+        { title: 'Maart 2023: kijken in de chats van een ander', text: 'Door een fout zagen sommige ChatGPT-gebruikers de titels van andermans gesprekken. Ook betaalgegevens, zoals naam, e-mailadres en de laatste vier cijfers van een kaart, waren mogelijk zichtbaar bij 1,2% van de betalende gebruikers die in een periode van negen uur actief waren.' },
+        { title: 'Voorjaar 2023: code van Samsung in een chatbot', text: 'Een technicus van Samsung zette geheime broncode in ChatGPT. Daarna verbood het bedrijf zulke tools op zijn eigen apparaten. Er was niemand gehackt: een medewerker wilde gewoon hulp bij het werk.' },
+      ],
+      lesson: 'De cloud is niet vanzelf onveilig, maar vraag je eerst één ding af: zou ik deze tekst naar een onbekende sturen?',
+    },
+    y2026: {
+      eyebrow: '2026 · Lokale AI',
+      title: 'Nu draait het op je bureau',
+      intro: 'Met open modellen en LM Studio (sinds mei 2023) draait AI op je eigen computer. Offline, gratis en privé.',
+      stats: [
+        { value: '7 GB', label: 'voor Qwen3.5 9B, een model dat op veel gewone computers past' },
+        { value: '€ 0', label: 'per vraag, op de stroom na' },
+        { value: '0', label: 'internet nodig zodra het model op je computer staat' },
+      ],
+      how: {
+        title: 'Waardoor kan dit nu?',
+        points: [
+          'Makers zoals Google, Mistral en Qwen publiceren modellen die iedereen mag downloaden.',
+          'Modellen worden gecomprimeerd (quantized), zodat ze in het geheugen van een gewone computer passen.',
+          'Kleine modellen werden veel beter en grafische chips veel sneller.',
+          'Apps zoals LM Studio maken er iets van dat je gewoon installeert en aanklikt.',
+        ],
+      },
+      cards: [
+        { title: 'Je eigen AI, je eigen beveiliging', text: 'Bij een clouddienst past een team van specialisten op de servers. Op je eigen computer is dat jouw taak: bijwerken, en bepalen wie er verbinding mag maken.' },
+        { title: 'Een download kan een valstrik zijn', text: 'In 2024 vond beveiligingsbedrijf JFrog ongeveer 100 schadelijke modellen op Hugging Face, de grootste site voor AI-modellen. Sommige konden code van een aanvaller uitvoeren zodra je ze laadde.' },
+      ],
+      lesson: 'Lokaal geeft je controle, en controle is ook verantwoordelijkheid. Houd je apps bij en download alleen modellen van makers die je vertrouwt.',
+    },
   },
 
   security: {
@@ -388,6 +506,7 @@ export const nl: Messages = {
     stepOf: (current: number, total: number) => `Stap ${String(current).padStart(2, '0')} / ${total}`,
     stepsLabel: 'Stappen',
     sound: 'Geluid',
+    security: 'Slides over cybersecurity',
     goToStep: (name: string) => `Ga naar: ${name}`,
     introHint: 'Druk op Enter, → of klik om te beginnen',
     loading: 'De 3D-scène wordt geladen...',
@@ -417,13 +536,6 @@ export const nl: Messages = {
     terminal: {
       intro: ['> KUNNEN MACHINES DENKEN?', '', 'DRUK OP ENTER'],
       end: ['> AI IS NU LOKAAL.', '', 'lmstudio.ai'],
-    },
-    history: {
-      y1950: { year: '1950', title: 'Kunnen machines denken?', text: 'Alan Turing stelt de vraag. Computers programmeer je nog door kabels in een bord te steken.' },
-      y1966: { year: '1966–1997', title: 'AI had een kamer vol machines nodig', text: '1966: ELIZA, de eerste chatbot, praat terug op een terminal. 1997: Deep Blue verslaat schaakkampioen Kasparov, met een supercomputer.' },
-      y2012: { year: '2012', title: 'Computers leren zien', text: 'AlexNet herkent beelden met een neuraal netwerk op videokaarten (GPU\'s). Sindsdien draait AI op grafische chips.' },
-      y2022: { year: '2022', title: 'AI wordt groot, in de cloud', text: 'ChatGPT verschijnt. Het model draait in het datacenter van een ander: jouw tekst reist mee.' },
-      y2026: { year: '2026', title: 'Nu draait het op je bureau', text: 'Open modellen en LM Studio (sinds mei 2023) laten AI draaien op je eigen computer. Offline, gratis, privé.' },
     },
     end: {
       title: 'AI is nu lokaal',

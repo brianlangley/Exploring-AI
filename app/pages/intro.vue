@@ -2,10 +2,11 @@
 // The 3D presentation route (PLAN-v3), opened from the site at `/` via the hero, the teaser card and the header.
 definePageMeta({ layout: false })
 
-const { readHash, step } = usePresentation()
+const { readHash, restoreSecurity, step } = usePresentation()
 usePresentationKeys()
 // A link like /#jouw-computer opens that step, on load and when the hash changes later.
 onMounted(() => {
+  restoreSecurity()
   readHash()
   window.addEventListener('hashchange', readHash)
 })

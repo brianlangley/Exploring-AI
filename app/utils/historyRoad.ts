@@ -55,6 +55,16 @@ export async function buildHistoryRoad(THREE: ThreeModule): Promise<HistoryRoad>
     loadModel(THREE, 'gpu.glb', 2.1).catch(() => undefined),
   ])
 
+  // These two are mostly metal: without something to reflect they stay black.
+  const reflection = createStudioReflection(THREE)
+  for (const loaded of [plugboard, graphicsCard]) {
+    loaded?.model.traverse((object) => {
+      for (const material of meshMaterials(object)) {
+        if (material instanceof THREE.MeshStandardMaterial) material.envMap = reflection
+      }
+    })
+  }
+
   // 1940s: the Enigma, built in code. A failure here must not take the rest of the road with it.
   let setEnigmaLamp: (letter: string | null) => void = () => {}
   let setEnigmaPaper: (typed: string, coded: string) => void = () => {}

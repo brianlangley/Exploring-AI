@@ -31,29 +31,30 @@ const ROWS: { x: number, face: 1 | -1 }[] = [
 
 const ROOM = { width: 16, front: 10, back: -20, height: 5 }
 const TRAY_HEIGHT = 4.5
-const HERO = { width: 1.9, standHeight: 0.45 }
+const HERO = { width: 1.9, standHeight: 0.75 }
 
-// The status light sits on the console's low front edge, right of centre. Measured on the simplified model, in units of its width.
-const LED_AT = [0.29, 0.03, 0.31] as const
-const LED_SIZE = [0.07, 0.025, 0.03] as const
+// The status light sits on the console's front edge, at the right. Measured on the rack model, in units of its width.
+const LED_AT = [0.42, 0.16, 0.423] as const
+const LED_SIZE = [0.03, 0.012, 0.01] as const
 
 const COLOR_STEPS_PER_SECOND = 12
 
 export async function buildPs3Room(THREE: ThreeModule): Promise<{ group: Three.Group, update: (seconds: number) => void }> {
   const group = new THREE.Group()
 
-  // The console geometry, with the loader's scale and centring baked in: width 1, centred on x and z, bottom at y = 0, front towards +z.
-  const unitGeometry = await loadModel(THREE, 'ps3.glb', 1).then((loaded) => {
+  // The rack console: a low-triangle version of the same model, with the loader's scale and centring baked in: width 1, centred on x and z, bottom at y = 0, front towards +z.
+  const unitGeometry = await loadModel(THREE, 'ps3-rack.glb', 1).then((loaded) => {
     const meshes: Three.Mesh[] = []
     loaded.holder.updateMatrixWorld(true)
     loaded.model.traverse((object) => {
       if ((object as Three.Mesh).isMesh) meshes.push(object as Three.Mesh)
     })
-    return meshes[0] ? meshes[0].geometry.clone().applyMatrix4(meshes[0].matrixWorld) : undefined
+    return meshes[0] ? meshes[0].geometry.clone().applyMatrix4(meshes[0].matrixWorld).rotateY(Math.PI) : undefined
   }).catch(() => undefined) ?? new THREE.BoxGeometry(1, 0.284, 0.846).translate(0, 0.142, 0)
 
-  // Glossy black. A little emissive and some metal keep the dark shapes readable in a dim room.
-  const consoleMaterial = new THREE.MeshStandardMaterial({ color: '#2a2b32', metalness: 0.25, roughness: 0.28, emissive: '#0d0e15' })
+  const reflection = createStudioReflection(THREE)
+  // Glossy black: the reflection draws the shape, not the colour.
+  const consoleMaterial = new THREE.MeshStandardMaterial({ color: '#0c0d11', metalness: 0.2, roughness: 0.22, envMap: reflection, envMapIntensity: 0.9 })
 
   // Layout first: the count is checked in code, not assumed.
   const rackCount = Math.ceil((PS3_COUNT - 1) / CONSOLES_PER_RACK)
@@ -86,7 +87,20 @@ export async function buildPs3Room(THREE: ThreeModule): Promise<{ group: Three.G
   }
 
   // The hero: one larger console on a low stand at the origin, light facing +z.
-  place(0, HERO.standHeight, 0, 0, HERO.width)
+  const hero = await loadModel(THREE, 'ps3.glb', HERO.width).catch(() => undefined)
+  if (hero) {
+    hero.model.traverse((object) => {
+      for (const material of meshMaterials(object)) {
+        if (material instanceof THREE.MeshStandardMaterial) material.envMap = reflection
+      }
+    })
+    // The file has the sockets on the +z side: turn the front to the visitor.
+    hero.holder.rotation.y = Math.PI
+    hero.holder.position.y = HERO.standHeight
+    group.add(hero.holder)
+  }
+  // Its instance is only a stand-in for when the detailed model fails to load.
+  place(0, HERO.standHeight, 0, 0, hero ? 0 : HERO.width)
 
   // Racks fill slot by slot (nearest the front first), so any gap is at the far end in the dark.
   const rackFrames: { x: number, z: number, face: 1 | -1 }[] = []
@@ -120,13 +134,17 @@ export async function buildPs3Room(THREE: ThreeModule): Promise<{ group: Three.G
   for (const rack of rackFrames) {
     for (const dx of [-1, 1]) {
       for (const dz of [-1, 1]) {
-        parts.push({ x: rack.x + dx * (RACK_DEPTH / 2 - post / 2), y: RACK_HEIGHT / 2, z: rack.z + dz * (RACK_WIDTH / 2 - post / 2), sx: post, sy: RACK_HEIGHT, sz: post, color: '#a3adbb' })
+        parts.push({ x: rack.x + dx * (RACK_DEPTH / 2 - post / 2), y: RACK_HEIGHT / 2, z: rack.z + dz * (RACK_WIDTH / 2 - post / 2), sx: post, sy: RACK_HEIGHT, sz: post, color: '#2b313d' })
       }
     }
     for (let shelf = 0; shelf < SHELVES; shelf++) {
-      parts.push({ x: rack.x, y: SHELF_BASE + shelf * SHELF_PITCH, z: rack.z, sx: RACK_DEPTH - 0.04, sy: 0.016, sz: RACK_WIDTH - 0.08, color: '#6d7787' })
+      parts.push({ x: rack.x, y: SHELF_BASE + shelf * SHELF_PITCH, z: rack.z, sx: RACK_DEPTH - 0.04, sy: 0.016, sz: RACK_WIDTH - 0.08, color: '#1f242e' })
     }
     parts.push({ x: rack.x - rack.face * (RACK_DEPTH / 2 - 0.01), y: RACK_HEIGHT / 2, z: rack.z, sx: 0.02, sy: RACK_HEIGHT - 0.1, sz: RACK_WIDTH - 0.1, color: '#12141a' })
+  }
+  // Closed panels on the row ends that face the camera.
+  for (const row of ROWS) {
+    parts.push({ x: row.x, y: RACK_HEIGHT / 2, z: FIRST_SLOT_Z + RACK_WIDTH / 2 + 0.02, sx: RACK_DEPTH + 0.02, sy: RACK_HEIGHT + 0.04, sz: 0.04, color: '#262c38' })
   }
   const frames = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#ffffff', metalness: 0.35, roughness: 0.5 }), parts.length)
   parts.forEach((part, index) => {
@@ -184,7 +202,7 @@ export async function buildPs3Room(THREE: ThreeModule): Promise<{ group: Three.G
   // Cable trays over the two row pairs, and network cables from every rack up into them.
   const rowsEndZ = FIRST_SLOT_Z - (slotCount - 1) * RACK_SPACING - RACK_WIDTH / 2
   const rowsStartZ = FIRST_SLOT_Z + RACK_WIDTH / 2
-  const trayMaterial = new THREE.MeshStandardMaterial({ color: '#8b95a5', metalness: 0.4, roughness: 0.5 })
+  const trayMaterial = new THREE.MeshStandardMaterial({ color: '#3a4250', metalness: 0.4, roughness: 0.5 })
   for (const x of [-1.99, 1.99]) {
     const tray = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.08, rowsStartZ - rowsEndZ), trayMaterial)
     tray.position.set(x, TRAY_HEIGHT, (rowsStartZ + rowsEndZ) / 2)
@@ -207,7 +225,7 @@ export async function buildPs3Room(THREE: ThreeModule): Promise<{ group: Three.G
   group.add(cables)
 
   // Six lights, no shadows: a soft fill, four cool lights over the aisles and one warm one for the hero.
-  group.add(new THREE.HemisphereLight('#8fa6d6', '#161a22', 1))
+  group.add(new THREE.HemisphereLight('#8fa6d6', '#262c3a', 2.2))
   for (const [x, z] of [[0, -3], [0, -9], [0, -15], [3.9, -6]] as const) {
     const aisleLight = new THREE.PointLight('#9fc0ff', 24, 16)
     aisleLight.position.set(x, 4.2, z)
@@ -248,10 +266,10 @@ function createTileTexture(THREE: ThreeModule, repeatX: number, repeatY: number)
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 128
   const context = canvas.getContext('2d')!
-  context.fillStyle = '#242830'
+  context.fillStyle = '#20242c'
   context.fillRect(0, 0, 128, 128)
-  context.strokeStyle = '#4a5160'
-  context.lineWidth = 4
+  context.strokeStyle = '#151920'
+  context.lineWidth = 3
   context.strokeRect(2, 2, 124, 124)
   const texture = new THREE.CanvasTexture(canvas)
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping

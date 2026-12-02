@@ -43,7 +43,7 @@ function ease(progress: number) {
 
 // One 3D scene for the whole route: dark room, history road, 2026 desk. The step decides where the camera goes.
 export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
-  const { steps, stepIndex, step, transition, isStageUnavailable, isStageMoving, isSceneShown } = usePresentation()
+  const { steps, stepIndex, step, transition, isStageUnavailable, isSceneShown, isSecurityOn } = usePresentation()
   const { specs } = useDevice()
   const { localModels } = useModels()
   const { messages } = useLocale()
@@ -218,6 +218,8 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
           setOpacity(road.stations[station], 1)
         }
       }
+      // Without its step the Enigma would stand in the way of the rush to 1950.
+      if (road) road.stations.enigma.visible = isSecurityOn.value && stationsShown.has('enigma')
     }
 
     function applyGlow() {
@@ -447,13 +449,17 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
       camera.updateProjectionMatrix()
     }
 
-    // Section panels sit on the right on wide screens: slide the picture left of them, smoothly.
+    // Section panels sit on the right on wide screens and at the bottom on phones: slide the picture left of or above them, smoothly.
     let viewShift = 0
+    let viewLift = 0
     function updateViewShift() {
-      const wanted = step.value.panel === 'section' && width >= 768 ? 0.24 : 0
-      viewShift += (wanted - viewShift) * (prefersReducedMotion ? 1 : 0.08)
-      if (Math.abs(viewShift) < 0.001) camera.clearViewOffset()
-      else camera.setViewOffset(width, height, viewShift * width, 0, width, height)
+      const isSection = step.value.panel === 'section'
+      const isWide = width >= 768
+      const ease = prefersReducedMotion ? 1 : 0.08
+      viewShift += ((isSection && isWide ? 0.24 : 0) - viewShift) * ease
+      viewLift += ((isSection && !isWide ? 0.27 : 0) - viewLift) * ease
+      if (viewShift < 0.001 && viewLift < 0.001) camera.clearViewOffset()
+      else camera.setViewOffset(width, height, viewShift * width, viewLift * height, width, height)
     }
 
     // Project the monitor's four real screen corners to the page once the camera stands still on the demo step.
@@ -539,8 +545,6 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
         sound.setHum(isInRoom)
         wasInRoom = isInRoom
       }
-      const isMoving = moves.length > 0 || transition.value !== 'none'
-      if (isStageMoving.value !== isMoving) isStageMoving.value = isMoving
       updateSpotlight()
       road?.update(now / 1000)
       if (ps3?.group.visible) ps3.update(now / 1000)

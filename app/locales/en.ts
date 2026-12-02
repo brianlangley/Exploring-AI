@@ -183,34 +183,152 @@ export const en = {
     },
   },
 
-  // Presentation step between 1997 and 2012: the room full of PlayStations.
-  ps3: {
-    eyebrow: '2008–2010 · PlayStation 3',
-    title: 'A supercomputer made of game consoles',
-    intro: 'Every console in this room stands for a real one. In 2010 the US Air Force Research Laboratory linked 1,760 PlayStation 3s into one supercomputer: the Condor Cluster.',
-    stats: [
-      { value: '1,760', label: 'PlayStation 3s' },
-      { value: '168', label: 'graphics processors' },
-      { value: '$2 million', label: 'roughly, far below a comparable supercomputer' },
-    ],
-    how: {
-      title: 'How does that work?',
-      points: [
-        'The PS3\'s Cell chip was built for games: very good at doing many sums at the same time.',
-        'Cut one huge job into thousands of small pieces and give every console a piece.',
-        'Ordinary servers hand out the work over the network and put the answers back together.',
-        'The Air Force used it for sharper radar images, pattern recognition and AI research.',
+  // Presentation steps 1950 to 2026: all the same card (HistorySection).
+  history: {
+    y1950: {
+      eyebrow: '1950 · The Turing test',
+      title: 'Can machines think?',
+      intro: 'Five years after the war, codebreaker Alan Turing asks a new question. Computers are still programmed by plugging cables into a board, like the one you see here.',
+      stats: [
+        { value: '5 minutes', label: 'of questions, typed, without seeing who answers' },
+        { value: '30%', label: 'of judges fooled: what Turing expected within about fifty years' },
+        { value: '73%', label: 'picked GPT-4.5 as the human in a 2025 study' },
       ],
+      how: {
+        title: 'How does the test work?',
+        points: [
+          'A judge chats by text with a human and with a machine.',
+          'The judge may ask anything, and then says which one is the human.',
+          'If the judge often gets it wrong, the machine passes.',
+          'So the test does not measure whether a machine thinks, only whether it comes across as human.',
+        ],
+      },
+      cards: [
+        { title: 'The same test guards websites', text: '"I am not a robot" is the Turing test the other way round: a computer checks whether you are human. That is what the T in CAPTCHA stands for. AI keeps getting better at solving them.' },
+        { title: 'Passing the test is also a scam', text: 'A machine that passes for human can also pass for your bank, your boss or your friend. Language mistakes used to give away a fake email. That clue is disappearing.' },
+      ],
+      lesson: 'Your mum calls: she is in trouble and needs money now. It sounds just like her, but it can be an AI copy of her voice. Hang up and call her on the number you already have.',
     },
-    hack: {
-      title: 'Two years earlier: 200 PS3s against the padlock in your browser',
-      text: 'In 2008 an international team, with researchers from CWI Amsterdam and TU Eindhoven, used about 200 PS3s to attack MD5, an outdated way to make a digital fingerprint. They made a fake certificate authority that browsers trusted, and could have posed as any website, banks included. They made it expired on purpose and reported it. Certificate companies then dropped MD5.',
+    y1966: {
+      eyebrow: '1966–1997 · ELIZA and Deep Blue',
+      title: 'AI needed a room full of machines',
+      intro: 'In 1966 ELIZA, the first chatbot, talks back on a terminal. In 1997 the supercomputer Deep Blue beats world chess champion Garry Kasparov.',
+      stats: [
+        { value: '1966', label: 'ELIZA, made by Joseph Weizenbaum at MIT' },
+        { value: '200 million', label: 'chess positions per second for Deep Blue' },
+        { value: '3.5 – 2.5', label: 'Deep Blue against Kasparov, May 1997' },
+      ],
+      how: {
+        title: 'How did they work?',
+        points: [
+          'Both followed rules that people had written. They did not learn by themselves the way AI does today.',
+          'ELIZA looked for keywords and turned your own sentence into a question.',
+          'Deep Blue calculated an enormous number of moves ahead and picked the best one.',
+          'Each could do one thing. Deep Blue could not chat, and ELIZA could not play chess.',
+        ],
+      },
+      cards: [
+        { title: 'People told ELIZA their secrets', text: 'Weizenbaum wrote that his secretary knew it was just a program, and still asked him to leave the room so she could talk to it alone. We quickly trust something that talks back. This is now called the ELIZA effect.' },
+        { title: '1988: the first big internet worm', text: 'Student Robert Morris released a program that copied itself from computer to computer, partly by guessing weak passwords. It hit an estimated 6,000 machines, roughly a tenth of the internet at the time. It led to the first felony conviction under the US computer crime law of 1986.' },
+      ],
+      lesson: 'Trusting too easily and weak passwords: both problems are older than the web, and neither has been solved.',
     },
-    twist: {
-      title: 'Then came an update',
-      text: 'In April 2010 Sony removed the option to install Linux, citing security. Consoles that had to run Linux could no longer take the update, and broken ones became hard to replace.',
+    ps3: {
+      eyebrow: '2008–2010 · PlayStation 3',
+      title: 'A supercomputer made of game consoles',
+      intro: 'Every console in this room stands for a real one. In 2010 the US Air Force Research Laboratory linked 1,760 PlayStation 3s into one supercomputer: the Condor Cluster.',
+      stats: [
+        { value: '1,760', label: 'PlayStation 3s' },
+        { value: '168', label: 'graphics processors' },
+        { value: '$2 million', label: 'roughly, far below a comparable supercomputer' },
+      ],
+      how: {
+        title: 'How does that work?',
+        points: [
+          'The PS3\'s Cell chip was built for games: very good at doing many sums at the same time.',
+          'Cut one huge job into thousands of small pieces and give every console a piece.',
+          'Ordinary servers hand out the work over the network and put the answers back together.',
+          'The Air Force used it for sharper radar images, pattern recognition and AI research.',
+        ],
+      },
+      cards: [
+        { title: 'Two years earlier: 200 PS3s against the padlock in your browser', text: 'In 2008 an international team, with researchers from CWI Amsterdam and TU Eindhoven, used about 200 PS3s to attack MD5, an outdated way to make a digital fingerprint. They made a fake certificate authority that browsers trusted, and could have posed as any website, banks included. They made it expired on purpose and reported it. Certificate companies then dropped MD5.' },
+        { title: 'Then came an update', text: 'In April 2010 Sony removed the option to install Linux, citing security. Consoles that had to run Linux could no longer take the update, and broken ones became hard to replace.' },
+      ],
+      lesson: 'Two lessons: computing power gets cheaper for attackers too, and if you build on someone else\'s product, their update is your risk.',
     },
-    lesson: 'Two lessons: computing power gets cheaper for attackers too, and if you build on someone else\'s product, their update is your risk.',
+    y2012: {
+      eyebrow: '2012 · AlexNet',
+      title: 'Computers learn to see',
+      intro: 'AlexNet wins an image recognition contest by a wide margin. The secret: a neural network trained on graphics cards (GPUs) made for games. Since then, AI runs on graphics chips.',
+      stats: [
+        { value: '2', label: 'ordinary gaming graphics cards' },
+        { value: '15.3%', label: 'mistakes, against 26.2% for the runner-up' },
+        { value: '60 million', label: 'settings (parameters) that the network learned by itself' },
+      ],
+      how: {
+        title: 'Why graphics cards?',
+        points: [
+          'A game calculates millions of pixels at once. A neural network also needs many small sums at once.',
+          'Nobody wrote rules for "this is a cat". The network saw more than a million example photos.',
+          'After every mistake it adjusted its settings a little, for five to six days.',
+          'This idea is still the basis of ChatGPT and of the models in LM Studio.',
+        ],
+      },
+      cards: [
+        { title: 'The same cards crack passwords', text: 'Also in December 2012, a researcher showed a system with 25 graphics cards that made 350 billion password guesses per second. It could try every possible 8-character Windows password (stored the usual way) in about 5.5 hours.' },
+        { title: 'Seeing is not understanding', text: 'A few stickers on a stop sign were enough to make a test network see a speed limit sign, researchers showed in 2017. People still simply see a stop sign.' },
+      ],
+      lesson: 'Computing power works for both sides. Use a long password and a second step to log in: length beats graphics cards.',
+    },
+    y2022: {
+      eyebrow: '2022 · ChatGPT',
+      title: 'AI goes big, in the cloud',
+      intro: 'On 30 November 2022 ChatGPT appears. Anyone with a browser can suddenly use AI. The model runs in someone else\'s data centre, so your text travels with it.',
+      stats: [
+        { value: '2 months', label: 'until about 100 million monthly users (estimate by bank UBS)' },
+        { value: '0', label: 'things to install: a browser is enough' },
+        { value: '100%', label: 'of your question goes to someone else\'s computer' },
+      ],
+      how: {
+        title: 'What happens to your question?',
+        points: [
+          'Your text goes over the internet, encrypted, to a data centre.',
+          'There, a large model predicts the answer piece by piece.',
+          'The provider can read your text, and its rules decide how long it is kept.',
+          'Depending on your settings, it may also be used to train new models.',
+        ],
+      },
+      cards: [
+        { title: 'March 2023: a look at someone else\'s chats', text: 'A bug let some ChatGPT users see the titles of other people\'s chats. Payment details, such as name, email address and the last four digits of a card, may also have been visible for 1.2% of the paying users active in a nine-hour window.' },
+        { title: 'Spring 2023: Samsung code in a chatbot', text: 'A Samsung engineer put secret source code into ChatGPT. The company then banned such tools on its own devices. Nobody was hacked: an employee simply wanted help with their work.' },
+      ],
+      lesson: 'The cloud is not unsafe by itself, but ask one thing first: would I send this text to a stranger?',
+    },
+    y2026: {
+      eyebrow: '2026 · Local AI',
+      title: 'Now it runs on your desk',
+      intro: 'Open models and LM Studio (since May 2023) run AI on your own computer. Offline, free and private.',
+      stats: [
+        { value: '7 GB', label: 'for Qwen3.5 9B, a model that fits on many ordinary computers' },
+        { value: '€ 0', label: 'per question, apart from electricity' },
+        { value: '0', label: 'internet needed once the model is on your computer' },
+      ],
+      how: {
+        title: 'What made this possible?',
+        points: [
+          'Makers such as Google, Mistral and Qwen publish models that anyone may download.',
+          'Models are compressed (quantized), so they fit in the memory of a normal computer.',
+          'Small models became much better, and graphics chips much faster.',
+          'Apps such as LM Studio turn it into something you simply install and click.',
+        ],
+      },
+      cards: [
+        { title: 'Your own AI, your own security', text: 'With a cloud service, a team of specialists looks after the servers. On your own computer that job is yours: updating, and deciding who can connect.' },
+        { title: 'A download can be a trap', text: 'In 2024 security company JFrog found about 100 harmful models on Hugging Face, the biggest site for AI models. Some could run an attacker\'s code as soon as you loaded them.' },
+      ],
+      lesson: 'Local gives you control, and control is also responsibility. Keep your apps up to date and only download models from makers you trust.',
+    },
   },
 
   security: {
@@ -388,6 +506,7 @@ export const en = {
     stepOf: (current: number, total: number) => `Step ${String(current).padStart(2, '0')} / ${total}`,
     stepsLabel: 'Steps',
     sound: 'Sound',
+    security: 'Cyber security slides',
     goToStep: (name: string) => `Go to: ${name}`,
     introHint: 'Press Enter, → or click to start',
     loading: 'Loading the 3D scene...',
@@ -417,13 +536,6 @@ export const en = {
     terminal: {
       intro: ['> CAN MACHINES THINK?', '', 'PRESS ENTER'],
       end: ['> AI IS LOCAL NOW.', '', 'lmstudio.ai'],
-    },
-    history: {
-      y1950: { year: '1950', title: 'Can machines think?', text: 'Alan Turing asks the question. Computers are still programmed by plugging cables into a board.' },
-      y1966: { year: '1966–1997', title: 'AI needed a room full of machines', text: '1966: ELIZA, the first chatbot, talks back on a terminal. 1997: Deep Blue beats chess champion Kasparov, on a supercomputer.' },
-      y2012: { year: '2012', title: 'Computers learn to see', text: 'AlexNet recognises images with a neural network on graphics cards (GPUs). Since then, AI runs on graphics chips.' },
-      y2022: { year: '2022', title: 'AI goes big, in the cloud', text: 'ChatGPT arrives. The model runs in someone else\'s data centre: your text travels with it.' },
-      y2026: { year: '2026', title: 'Now it runs on your desk', text: 'Open models and LM Studio (since May 2023) run AI on your own computer. Offline, free, private.' },
     },
     end: {
       title: 'AI is local now',
