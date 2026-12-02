@@ -18,6 +18,9 @@ onMounted(() => {
     <DeviceCheck />
     <ModelPicker />
     <DownloadSection />
+    <SecuritySection />
+    <InjectionSection />
+    <QuantumSection />
     <CostsSection />
     <VerdictSection />
     <AlternativesSection />

@@ -4,7 +4,7 @@ import { PRESENTATION_STEPS } from '~/utils/presentationSteps'
 // Invitation to the 3D presentation route, right under the hero. The retro screen echoes the route's own terminal look.
 const { messages } = useLocale()
 const copy = computed(() => messages.value.tour)
-const years = computed(() => PRESENTATION_STEPS.filter(step => step.world === 'road').map(step => messages.value.route.stepNames[step.id]))
+const years = computed(() => PRESENTATION_STEPS.filter(step => step.world === 'road' || step.world === 'ps3').map(step => messages.value.route.stepNames[step.id]))
 </script>
 
 <template>

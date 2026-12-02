@@ -12,6 +12,8 @@ export function usePresentation() {
   const isStageUnavailable = useState('presentation-stage-unavailable', () => false)
   // True while the camera flies or a transition plays: captions wait until the view has arrived.
   const isStageMoving = useState('presentation-stage-moving', () => false)
+  // True once the camera is in this step's world and that world has loaded: text panels appear together with the 3D.
+  const isSceneShown = useState('presentation-scene-shown', () => false)
 
   const step = computed(() => steps[stepIndex.value]!)
   const isFirst = computed(() => stepIndex.value === 0)
@@ -42,7 +44,7 @@ export function usePresentation() {
     if (index >= 0) stepIndex.value = index
   }
 
-  return { steps, stepIndex, step, isFirst, isLast, transition, isStageUnavailable, isStageMoving, goTo, next, previous, readHash }
+  return { steps, stepIndex, step, isFirst, isLast, transition, isStageUnavailable, isStageMoving, isSceneShown, goTo, next, previous, readHash }
 }
 
 // Keyboard and presentation clickers (they send PageDown/PageUp or arrows). Not while typing or using a slider.

@@ -2,10 +2,11 @@ import type * as Three from 'three'
 
 type ThreeModule = typeof Three
 
-export type RoadStation = 'plugboard' | 'oldComputers' | 'gpu' | 'cloud'
+export type RoadStation = 'enigma' | 'plugboard' | 'oldComputers' | 'gpu' | 'cloud'
 
 // Where each station stands along the road (local z, the road runs to -z).
 export const STATION_Z: Record<RoadStation, number> = {
+  enigma: 16,
   plugboard: 0,
   oldComputers: -16,
   gpu: -30,
@@ -16,6 +17,9 @@ export interface HistoryRoad {
   group: Three.Group
   stations: Record<RoadStation, Three.Group>
   update: (seconds: number) => void
+  // Lights one lamp of the Enigma on the first station (null = all dark).
+  setEnigmaLamp: (letter: string | null) => void
+  setEnigmaPaper: (typed: string, coded: string) => void
 }
 
 // Period content for the old CRTs (PLAN-v3 9.2): an ELIZA style dialogue and chess moves, no LM Studio logo.
@@ -26,8 +30,9 @@ const CHESS_LINES = ['1. e4    e5', '2. Nf3   Nc6', '3. Bb5   a6', 'DEEP BLUE TH
 export async function buildHistoryRoad(THREE: ThreeModule): Promise<HistoryRoad> {
   const group = new THREE.Group()
 
-  const grid = new THREE.GridHelper(120, 120, '#33ff66', '#15482a')
-  grid.position.z = -30
+  // Runs from z = 45 (behind the arrival rush, which starts 16 units behind the Enigma step) to z = -95.
+  const grid = new THREE.GridHelper(140, 140, '#33ff66', '#15482a')
+  grid.position.z = -25
   group.add(grid)
   group.add(new THREE.HemisphereLight('#cbbffd', '#020305', 0.7))
   const key = new THREE.DirectionalLight('#ffffff', 2.2)
@@ -49,6 +54,19 @@ export async function buildHistoryRoad(THREE: ThreeModule): Promise<HistoryRoad>
     loadModel(THREE, 'rack-server.glb', 2.2, { measure: 'height' }),
     loadModel(THREE, 'gpu.glb', 2.1).catch(() => undefined),
   ])
+
+  // 1940s: the Enigma, built in code. A failure here must not take the rest of the road with it.
+  let setEnigmaLamp: (letter: string | null) => void = () => {}
+  let setEnigmaPaper: (typed: string, coded: string) => void = () => {}
+  try {
+    const enigma = buildEnigma(THREE)
+    stations.enigma.add(enigma.group)
+    setEnigmaLamp = enigma.setLamp
+    setEnigmaPaper = enigma.setPaper
+  }
+  catch {
+    // No Enigma on the road; the lamp calls stay no-ops.
+  }
 
   // 1950: the plugboard lies flat in the file; tilt it up so the plugs face the camera, lowest point on the floor.
   plugboard.holder.rotation.x = Math.PI / 2.6
@@ -124,7 +142,7 @@ export async function buildHistoryRoad(THREE: ThreeModule): Promise<HistoryRoad>
     spinFans(seconds)
   }
 
-  return { group, stations, update }
+  return { group, stations, update, setEnigmaLamp, setEnigmaPaper }
 }
 
 function buildGraphicsCard(THREE: ThreeModule) {

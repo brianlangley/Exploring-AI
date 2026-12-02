@@ -1,25 +1,37 @@
 <script setup lang="ts">
 import type { StepId } from '~/utils/presentationSteps'
 
-const { step, goTo, isStageMoving } = usePresentation()
+const { step, goTo, isStageMoving, isSceneShown, isStageUnavailable } = usePresentation()
+// Text and 3D appear together. Without 3D the text comes at once.
+const canShowText = computed(() => isSceneShown.value || isStageUnavailable.value)
 const { messages } = useLocale()
 
 // Sections render in their compact panel form inside this card.
 provide('content-in-panel', true)
 
 const SECTIONS: Partial<Record<StepId, string>> = {
+  enigma: 'EnigmaSection',
+  ps3: 'Ps3Section',
   what: 'WhatIsSection',
   device: 'DeviceCheck',
   models: 'ModelPicker',
+  security: 'SecuritySection',
+  injection: 'InjectionSection',
+  quantum: 'QuantumSection',
   costs: 'CostsSection',
   verdict: 'VerdictSection',
   alternatives: 'AlternativesSection',
   further: 'FurtherSection',
 }
 const sectionComponents = {
+  EnigmaSection: resolveComponent('EnigmaSection'),
+  Ps3Section: resolveComponent('Ps3Section'),
   WhatIsSection: resolveComponent('WhatIsSection'),
   DeviceCheck: resolveComponent('DeviceCheck'),
   ModelPicker: resolveComponent('ModelPicker'),
+  SecuritySection: resolveComponent('SecuritySection'),
+  InjectionSection: resolveComponent('InjectionSection'),
+  QuantumSection: resolveComponent('QuantumSection'),
   CostsSection: resolveComponent('CostsSection'),
   VerdictSection: resolveComponent('VerdictSection'),
   AlternativesSection: resolveComponent('AlternativesSection'),
@@ -41,7 +53,7 @@ watch(() => step.value.id, () => scroller.value?.scrollTo({ top: 0 }))
   <!-- History: a small caption card, top left (Floppy sits bottom left). -->
   <Transition mode="out-in" enter-from-class="opacity-0 translate-y-2" leave-to-class="opacity-0" enter-active-class="transition duration-700 ease-out motion-reduce:transition-none" leave-active-class="transition duration-200 motion-reduce:transition-none">
     <div
-      v-if="step.panel === 'caption' && caption && !isStageMoving"
+      v-if="step.panel === 'caption' && caption && canShowText && !isStageMoving"
       :key="step.id"
       class="pointer-events-auto absolute top-16 left-4 max-w-md glass p-6 sm:left-8"
       aria-live="polite"
@@ -59,7 +71,7 @@ watch(() => step.value.id, () => scroller.value?.scrollTo({ top: 0 }))
 
     <!-- Content steps: the full section in a scrollable card on the right (bottom sheet on phones). -->
     <div
-      v-else-if="step.panel === 'section' && sectionComponent"
+      v-else-if="step.panel === 'section' && sectionComponent && canShowText"
       :key="step.id"
       ref="scroller"
       class="pointer-events-auto absolute inset-x-2 bottom-24 max-h-[55dvh] overflow-y-auto glass p-6 md:inset-x-auto md:top-20 md:right-4 md:bottom-24 md:max-h-none md:w-[min(44rem,52vw)] md:p-7"

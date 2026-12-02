@@ -6,7 +6,7 @@ const { isMuted, toggleMute } = useStageSound()
 const stepNames = computed(() => messages.value.route.stepNames)
 const counter = computed(() => messages.value.route.stepOf(stepIndex.value + 1, steps.length))
 // History steps get a terminal-green accent, the rest the violet primary.
-const isHistory = computed(() => step.value.world === 'road' || step.value.world === 'room')
+const isHistory = computed(() => step.value.world === 'road' || step.value.world === 'room' || step.value.world === 'ps3')
 
 function toggleLocale() {
   setLocale(locale.value === 'nl' ? 'en' : 'nl')

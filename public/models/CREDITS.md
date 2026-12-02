@@ -17,5 +17,6 @@ All files here are shrunk copies of the Sketchfab downloads: textures resized to
 | `raspberry-pi.glb` | Raspberry Pi 3 | JoSaCo | https://sketchfab.com/3d-models/raspberry-pi-3-2d308283fc0f4d27b81f17a2793c5c4d | CC BY 4.0 | Textures shrunk |
 | `monitor.glb` | Computer Monitor Lowpoly Model | Marco Zakaria | https://sketchfab.com/3d-models/computer-monitor-lowpoly-model-1d4ee42eda804b02b05b63721921c1d7 | CC BY 4.0 | Backup screen, not used yet |
 | `old_computer.glb` | Old Computer | Shrimp Goombason | https://sketchfab.com/3d-models/old-computer-2ab893e970fb4c5dad59000026b0fb15 | CC BY 4.0 | Not used yet |
+| `ps3.glb` | Playstation 3 | SAN71AG0_LC | https://sketchfab.com/3d-models/playstation-3-16c8c981ab544f39a415122f2d3524fd | CC BY 4.0 | Controller removed, mesh simplified (about 3,300 down to 564 triangles), textures and UVs dropped, Meshopt compression; recoloured glossy black. Shown 1,760 times in the PS3 room |
 
 The credits are also shown on the site, in the sources section.

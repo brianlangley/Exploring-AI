@@ -3,7 +3,7 @@ export interface SiteSection {
   label: string
 }
 
-const SECTION_IDS = ['what', 'device', 'models', 'download', 'costs', 'verdict', 'alternatives', 'sources'] as const
+const SECTION_IDS = ['what', 'device', 'models', 'download', 'security', 'costs', 'verdict', 'alternatives', 'sources'] as const
 
 // One list for the header menu: section anchors on the long page (/). The intro link sits in front of these.
 export function useSiteNavigation() {

@@ -41,12 +41,17 @@ const FACES: Record<Mood, { smile: number, open: number, brow: number, browY: nu
 }
 // How Floppy feels about each step. Anything missing: happy.
 const STEP_MOODS: Record<string, Mood> = {
+  enigma: 'smug',
   y1950: 'smug',
   y1966: 'smug',
+  ps3: 'excited',
   y2012: 'excited',
   y2022: 'worried',
   y2026: 'excited',
   device: 'neutral',
+  security: 'worried',
+  injection: 'annoyed',
+  quantum: 'surprised',
   costs: 'happy',
   verdict: 'worried',
   end: 'excited',

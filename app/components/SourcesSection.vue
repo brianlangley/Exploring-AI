@@ -20,6 +20,27 @@ const lmStudioUrls = {
   deviceMemory: 'https://developer.mozilla.org/docs/Web/API/Navigator/deviceMemory',
 } as const
 
+// Proper source titles, the same in both languages.
+const securityLinks = [
+  { label: 'Cryptanalysis of the Enigma (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Cryptanalysis_of_the_Enigma' },
+  { label: 'Condor Cluster (US Air Force, 2010)', url: 'https://www.wpafb.af.mil/News/Article-Display/Article/399987/afrl-to-hold-ribbon-cutting-for-condor-supercomputer/' },
+  { label: 'MD5 considered harmful today: creating a rogue CA certificate (2008)', url: 'https://marc-stevens.nl/research/hashclash/rogue-ca/' },
+  { label: 'PS3 firmware 3.21 (PlayStation Blog, 2010)', url: 'https://blog.playstation.com/2010/03/28/ps3-firmware-v3-21-update/' },
+  { label: 'Linux removal and the Air Force cluster (Shacknews, 2010)', url: 'https://www.shacknews.com/onearticle.x/63761' },
+  { label: 'CVE-2026-133995 (Zero Day Initiative)', url: 'https://www.zerodayinitiative.com/advisories/ZDI-26-1121/' },
+  { label: 'CVE-2026-133992 (Zero Day Initiative)', url: 'https://www.zerodayinitiative.com/advisories/ZDI-26-1119/' },
+  { label: 'CVE-2026-119979 (VulnCheck)', url: 'https://www.vulncheck.com/advisories/lm-studio-before-0.4.22-1-path-traversal-via-model-downloader' },
+  { label: 'LM Studio: API authentication', url: 'https://lmstudio.ai/docs/developer/core/authentication' },
+  { label: 'OWASP Top 10 for LLM applications', url: 'https://genai.owasp.org/llm-top-10/' },
+  { label: 'Phil Zimmermann and PGP (MIT)', url: 'https://www.mit.edu/~prz/EN/background/background.html' },
+  { label: 'First post-quantum encryption standards (NIST, 2024)', url: 'https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards' },
+  { label: 'Breaking RSA-2048 with less than a million qubits (Gidney, 2025)', url: 'https://arxiv.org/abs/2505.15917' },
+  { label: 'Signal: quantum resistance (2023)', url: 'https://signal.org/blog/pqxdh/' },
+  { label: 'iMessage with PQ3 (Apple, 2024)', url: 'https://security.apple.com/blog/imessage-pq3/' },
+  { label: 'Post-quantum cryptography is still safe (Cloudflare, December 2026)', url: 'https://blog.cloudflare.com/pq-is-still-safe/' },
+  { label: 'Verizon 2026 Data Breach Investigations Report (TechRepublic)', url: 'https://www.techrepublic.com/article/news-verizon-dbir-vulnerability-exploitation-2026/' },
+]
+
 const groups = computed(() => [
   {
     title: copy.value.lmStudio,
@@ -29,6 +50,7 @@ const groups = computed(() => [
     title: copy.value.timeline,
     links: milestones.value.map(milestone => ({ label: `${milestone.year}: ${milestone.event}`, url: milestone.source })),
   },
+  { title: copy.value.security, links: securityLinks },
 ])
 </script>
 

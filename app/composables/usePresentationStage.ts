@@ -1,8 +1,9 @@
 import type { Ref } from 'vue'
 import type * as Three from 'three'
-import type { CameraPose, StepId } from '~/utils/presentationSteps'
+import type { CameraPose, StageWorld, StepId } from '~/utils/presentationSteps'
 import type { HistoryRoad, RoadStation } from '~/utils/historyRoad'
 import type { DeskWorld } from '~/utils/deskWorld'
+import type { QuantumLab } from '~/utils/quantumLab'
 import { WORLD_ORIGINS } from '~/utils/presentationSteps'
 import { DEMO_MODEL_ID } from '~/utils/demoModel'
 import type { Point } from '~/utils/screenQuad'
@@ -13,9 +14,8 @@ const FADE_SECONDS = 0.35
 const DIVE_SECONDS = 1.5
 const SCAN_SECONDS = 0.9
 const ARRIVAL_SECONDS = 1.8
-// On load you look at the sign, turn around and walk up to the monitor; it starts typing once you are close.
+// On load you look at the sign, then turn and walk to the monitor in one go; it starts typing once you are close.
 const LOAD_SIGN_HOLD_SECONDS = 1.8
-const LOAD_TURN_SECONDS = 1.8
 const LOAD_WALK_SECONDS = 3.2
 const LOAD_TYPE_DELAY_SECONDS = 3.5
 // Leaving the machine: yanked backwards out of the 3D world, then the room pulls away from the glass.
@@ -26,7 +26,9 @@ const STATION_FADE_SECONDS = 1.2
 const TYPE_SECONDS_PER_CHARACTER = 0.06
 const GLOW_COLORS = { 'runs-well': '#33ff66', 'runs-slower': '#ffb020', 'too-big': '#ff4d4d', 'unknown': '#7550f0' } as const
 
-const STEP_STATION: Partial<Record<StepId, RoadStation>> = { y1950: 'plugboard', y1966: 'oldComputers', y2012: 'gpu', y2022: 'cloud' }
+type Ps3Room = Awaited<ReturnType<typeof import('~/utils/ps3Room')['buildPs3Room']>>
+
+const STEP_STATION: Partial<Record<StepId, RoadStation>> = { enigma: 'enigma', y1950: 'plugboard', y1966: 'oldComputers', y2012: 'gpu', y2022: 'cloud' }
 
 interface Move {
   start: number
@@ -41,11 +43,17 @@ function ease(progress: number) {
 
 // One 3D scene for the whole route: dark room, history road, 2026 desk. The step decides where the camera goes.
 export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
-  const { steps, stepIndex, step, transition, isStageUnavailable, isStageMoving } = usePresentation()
+  const { steps, stepIndex, step, transition, isStageUnavailable, isStageMoving, isSceneShown } = usePresentation()
   const { specs } = useDevice()
   const { localModels } = useModels()
   const { messages } = useLocale()
   const sound = useStageSound()
+  // The Enigma section lights a lamp while the visitor types; the 3D Enigma shows the same letter.
+  const enigmaLamp = useState<string | null>('enigma-lamp', () => null)
+  const enigmaTyped = useState('enigma-typed', () => '')
+  const enigmaCoded = useState('enigma-coded', () => '')
+  // The quantum section switches the 3D quantum computer on.
+  const isQuantumRunning = useState('quantum-running', () => false)
   const isReady = ref(false)
   // CSS transform that lays a 1280 x 704 box exactly over the 3D monitor's screen, perspective included, once the camera has arrived. Null while moving or off screen.
   const screenTransform = useState<string | null>('mock-screen-transform', () => null)
@@ -59,6 +67,7 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
     const removeSound = sound.install()
     // A remount (hot reload) mid-transition must not leave the overlay up.
     transition.value = 'none'
+    isSceneShown.value = false
 
     const THREE = await import('three')
     if (isUnmounted) return
@@ -89,7 +98,10 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
     }
     let road: HistoryRoad | undefined
     let desk: DeskWorld | undefined
+    let ps3: Ps3Room | undefined
     const stationsShown = new Set<RoadStation>()
+    // Worlds that finished loading, or failed to: a failed one must not keep its text panel waiting.
+    const settledWorlds = new Set<StageWorld>(['room', 'quantum'])
     buildHistoryRoad(THREE).then((built) => {
       if (isUnmounted) return
       road = built
@@ -97,8 +109,12 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
       // Stations stay invisible until their step fades them in.
       for (const station of Object.values(road.stations)) setOpacity(station, 0)
       scene.add(road.group)
+      road.setEnigmaLamp(enigmaLamp.value)
+      road.setEnigmaPaper(enigmaTyped.value, enigmaCoded.value)
+      // A deep link or reload on a later step: the stations before it stand there already.
+      revealAllStationsUpTo()
       revealStation(true)
-    }).catch(() => {})
+    }).catch(() => {}).finally(() => settledWorlds.add('road'))
     buildDeskWorld(THREE).then((built) => {
       if (isUnmounted) return
       desk = built
@@ -106,7 +122,30 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
       scene.add(desk.group)
       applyGlow()
       desk.setDevicesVisible(step.value.id === 'further')
-    }).catch(() => {})
+    }).catch(() => {}).finally(() => settledWorlds.add('desk'))
+
+    // Its own failure leaves the other worlds alone. Hidden until the camera is there (its lights reach the whole scene).
+    buildPs3Room(THREE).then((built) => {
+      if (isUnmounted) return
+      ps3 = built
+      ps3.group.position.fromArray(WORLD_ORIGINS.ps3)
+      ps3.group.visible = false
+      scene.add(ps3.group)
+    }).catch(() => {}).finally(() => settledWorlds.add('ps3'))
+    // Built in code, nothing to download. A failure only costs its own scene.
+    let quantum: QuantumLab | undefined
+    try {
+      quantum = buildQuantumLab(THREE)
+      quantum.group.position.fromArray(WORLD_ORIGINS.quantum)
+      quantum.group.visible = false
+      scene.add(quantum.group)
+    }
+    catch {
+      // The step then shows its panel on a dark background.
+    }
+    const stopWatchingQuantum = watch(isQuantumRunning, isRunning => quantum?.setRunning(isRunning), { immediate: true })
+    const stopWatchingLamp = watch(enigmaLamp, letter => road?.setEnigmaLamp(letter))
+    const stopWatchingPaper = watch([enigmaTyped, enigmaCoded], ([typed, coded]) => road?.setEnigmaPaper(typed, coded))
 
     // Camera pose helpers. Moves drive the base pose; the orbit (drag + idle sway) is layered on top each frame.
     const cameraTarget = new THREE.Vector3()
@@ -171,12 +210,10 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
       else play(STATION_FADE_SECONDS, progress => setOpacity(target, progress))
     }
     function revealAllStationsUpTo() {
-      // Coming straight into a later step (deep link, going back): earlier stations are already there.
-      const order: StepId[] = ['y1950', 'y1966', 'y2012', 'y2022']
-      const position = order.indexOf(step.value.id)
-      for (const id of order.slice(0, position)) {
-        const station = STEP_STATION[id]!
-        if (road && !stationsShown.has(station)) {
+      // Coming straight into a later step (deep link, going back, jumping over a ps3 or desk step): every station of an earlier step is already there.
+      for (const earlier of steps.slice(0, stepIndex.value)) {
+        const station = STEP_STATION[earlier.id]
+        if (road && station && !stationsShown.has(station)) {
           stationsShown.add(station)
           setOpacity(road.stations[station], 1)
         }
@@ -252,7 +289,7 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
       spotlight.position.lerp(spotlightWanted, prefersReducedMotion ? 1 : 0.08)
       spotlight.target.position.lerp(cameraTarget, prefersReducedMotion ? 1 : 0.08)
       spotlight.distance = Math.max(9, distance * 2)
-      const power = 160 * (distance / 4) ** 2
+      const power = 160 * (distance / 4) ** 2 * (step.value.light ?? 1)
       spotlight.intensity = isLit ? power : 0
     }
 
@@ -274,6 +311,7 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
       revealAllStationsUpTo()
 
       sound.tick()
+      if (newStep.world !== oldStep.world) isSceneShown.value = false
       if (newStep.world === oldStep.world) {
         sound.swish()
         moveTo(poseFor(newStep), MOVE_SECONDS, () => revealStation())
@@ -439,14 +477,20 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
     const sign = room?.signCenter?.clone().add(room.group.position)
     if (step.value.world === 'room' && room && sign && !prefersReducedMotion) {
       // First the glowing LM Studio sign on the back wall, then turn around and sit down at the monitor.
-      const screen = screenWorld()
       snapTo({ position: [sign.x + 0.3, 1.55, sign.z - 2], target: sign.toArray() })
+      const from = { position: basePosition.clone(), target: cameraTarget.clone() }
+      const to = poseVectors(poseFor(step.value))
+      // The gaze curves past the left side: in a straight line it would go through the camera and flip the view.
+      const side = from.target.clone().lerp(to.target, 0.5)
+      side.x -= 4
       play(LOAD_SIGN_HOLD_SECONDS, () => {}, () => {
-        moveTo({ position: [screen.x - 0.4, 1.5, screen.z + 1.9], target: [screen.x - 2, 1.3, screen.z + 1.6] }, LOAD_TURN_SECONDS, () => {
-          moveTo(poseFor(step.value), LOAD_WALK_SECONDS)
+        play(LOAD_WALK_SECONDS, (progress) => {
+          const eased = ease(progress)
+          basePosition.lerpVectors(from.position, to.position, eased)
+          cameraTarget.lerpVectors(from.target, side, eased).lerp(side.clone().lerp(to.target, eased), eased)
         })
       })
-      stepStart = performance.now() + (LOAD_SIGN_HOLD_SECONDS + LOAD_TURN_SECONDS + LOAD_WALK_SECONDS * 0.6) * 1000
+      stepStart = performance.now() + (LOAD_SIGN_HOLD_SECONDS + LOAD_WALK_SECONDS * 0.8) * 1000
     }
     else if (step.value.world === 'room' && room) {
       const entrance = room.entrance.clone().add(room.group.position)
@@ -460,12 +504,17 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
     }
     // Only the world the camera is in is drawn: no other world through the room's open sides,
     // and no other world's sun or fill light leaking in (lights reach the whole scene).
-    const worldBorders = [(WORLD_ORIGINS.room[0] + WORLD_ORIGINS.road[0]) / 2, (WORLD_ORIGINS.road[0] + WORLD_ORIGINS.desk[0]) / 2]
+    const worldNames = Object.keys(WORLD_ORIGINS) as StageWorld[]
     function showOnlyCameraWorld() {
       const x = camera.position.x
-      if (room) room.group.visible = x < worldBorders[0]!
-      if (road) road.group.visible = x >= worldBorders[0]! && x < worldBorders[1]!
-      if (desk) desk.group.visible = x >= worldBorders[1]!
+      const nearest = worldNames.reduce((best, name) => Math.abs(WORLD_ORIGINS[name][0] - x) < Math.abs(WORLD_ORIGINS[best][0] - x) ? name : best)
+      const groups: Record<StageWorld, Three.Group | undefined> = { room: room?.group, road: road?.group, desk: desk?.group, ps3: ps3?.group, quantum: quantum?.group }
+      for (const name of worldNames) {
+        const group = groups[name]
+        if (group) group.visible = name === nearest
+      }
+      const isShown = nearest === step.value.world && settledWorlds.has(nearest)
+      if (isSceneShown.value !== isShown) isSceneShown.value = isShown
     }
 
     let wasInRoom = false
@@ -494,6 +543,8 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
       if (isStageMoving.value !== isMoving) isStageMoving.value = isMoving
       updateSpotlight()
       road?.update(now / 1000)
+      if (ps3?.group.visible) ps3.update(now / 1000)
+      if (quantum?.group.visible) quantum.update(now / 1000)
       room?.update(now / 1000)
       desk?.pulseCables(now / 1000)
       updateScreenRect()
@@ -516,6 +567,9 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
       canvas.removeEventListener('pointercancel', onPointerUp)
       removeSound()
       stopWatchingSpecs()
+      stopWatchingQuantum()
+      stopWatchingLamp()
+      stopWatchingPaper()
       stopWatchingStep()
       renderer.dispose()
     }
