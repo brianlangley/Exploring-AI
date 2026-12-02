@@ -122,6 +122,13 @@ export function useStageSound() {
       noiseBurst({ seconds: 0.035, volume: 0.18, filter: 'bandpass', from: 2500 + Math.random() * 1800, q: 2 })
       tone({ seconds: 0.04, volume: 0.06, type: 'sine', from: 140 + Math.random() * 40, to: 80 })
     },
+    // One key of the Enigma: a typewriter clack, then the rotor clunking one step on.
+    enigmaKey: () => {
+      noiseBurst({ seconds: 0.04, volume: 0.3, filter: 'bandpass', from: 1700 + Math.random() * 700, q: 1.5 })
+      tone({ seconds: 0.07, volume: 0.14, type: 'triangle', from: 190 + Math.random() * 40, to: 70 })
+      noiseBurst({ seconds: 0.05, volume: 0.16, filter: 'bandpass', from: 750 + Math.random() * 250, q: 3, delay: 0.085 })
+      tone({ seconds: 0.06, volume: 0.07, type: 'sine', from: 120, to: 60, delay: 0.085 })
+    },
     // Next / previous: a small dry tick.
     tick: () => tone({ seconds: 0.02, volume: 0.05, type: 'square', from: 1800 }),
     // Moving between steps in the same world.

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { messages } = useLocale()
 const copy = computed(() => messages.value.enigma)
+const { enigmaKey } = useStageSound()
 
 const ROWS = ['QWERTZUIO', 'ASDFGHJK', 'PYXCVBNML']
 const SHOWN = 24
@@ -19,6 +20,7 @@ let pressTimer: ReturnType<typeof setTimeout> | undefined
 
 // The machine has no space: it codes an X, while the typed text shows a gap.
 function press(letter: string) {
+  enigmaKey()
   const output = machine.press(letter === ' ' ? 'X' : letter)
   typed.value += letter
   coded.value += output
