@@ -412,6 +412,8 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
     }
 
     const stopWatchingStep = watch(stepIndex, goToStep)
+    // A scene's own sound starts when you can see it, and stops when you leave.
+    const stopWatchingScene = watch([() => step.value.id, isSceneShown], ([id, isShown]) => sound.playScene(isShown ? id : undefined))
 
     // Terminal text: types out on the intro and end steps.
     function terminalLines() {
@@ -575,6 +577,8 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
       stopWatchingLamp()
       stopWatchingPaper()
       stopWatchingStep()
+      stopWatchingScene()
+      sound.playScene()
       renderer.dispose()
     }
   })
