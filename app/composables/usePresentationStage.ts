@@ -7,7 +7,7 @@ import type { QuantumLab } from '~/utils/quantumLab'
 import { WORLD_ORIGINS } from '~/utils/presentationSteps'
 import { DEMO_MODEL_ID } from '~/utils/demoModel'
 import type { Point } from '~/utils/screenQuad'
-import { MOCK_HEIGHT, MOCK_WIDTH, findPanelCorners, quadToMatrix3d, sortQuad } from '~/utils/screenQuad'
+import { MOCK_HEIGHT, MOCK_WIDTH, findPanelCorners, quadToTransform, sortQuad } from '~/utils/screenQuad'
 
 const MOVE_SECONDS = 1.5
 const FADE_SECONDS = 0.35
@@ -55,7 +55,7 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
   // The quantum section switches the 3D quantum computer on.
   const isQuantumRunning = useState('quantum-running', () => false)
   const isReady = ref(false)
-  // CSS transform that lays a 1280 x 704 box exactly over the 3D monitor's screen, perspective included, once the camera has arrived. Null while moving or off screen.
+  // CSS transform that lays a 1280 x 704 box exactly over the 3D monitor's screen, once the camera has arrived. Null while moving or off screen.
   const screenTransform = useState<string | null>('mock-screen-transform', () => null)
   let cleanUp: (() => void) | undefined
   let isUnmounted = false
@@ -457,7 +457,7 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
     }
 
     // Project the monitor's four real screen corners to the page once the camera stands still on the demo step.
-    // The mock computer is warped onto that quad, so it sits on the glass even though the monitor is tilted and seen in perspective.
+    // The mock computer is scaled onto that quad; the demo camera faces the glass squarely, so it is a rectangle.
     let panelCorners: ReturnType<typeof findPanelCorners> | undefined
     function updateScreenRect() {
       if (step.value.panel !== 'screen' || moves.length || transition.value !== 'none' || !desk?.screen) {
@@ -469,7 +469,7 @@ export function usePresentationStage(canvasRef: Ref<HTMLCanvasElement | null>) {
         const projected = point.clone().project(camera)
         return [(projected.x + 1) / 2 * width, (1 - projected.y) / 2 * height] as Point
       }))
-      const transform = quadToMatrix3d(MOCK_WIDTH, MOCK_HEIGHT, quad)
+      const transform = quadToTransform(MOCK_WIDTH, MOCK_HEIGHT, quad)
       if (screenTransform.value !== transform) screenTransform.value = transform
     }
 

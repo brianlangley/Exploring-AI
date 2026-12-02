@@ -73,7 +73,8 @@ export const PRESENTATION_STEPS: PresentationStep[] = [
   { id: 'what', slug: 'wat-is-het', world: 'desk', panel: 'section', camera: at('desk', [3.6, 3.0, 3.2], [-0.2, 1.8, 0.4]) },
   { id: 'device', slug: 'jouw-computer', world: 'desk', panel: 'section', camera: at('desk', [2.6, 2.5, 0.4], [-0.1, 1.9, -2.1]) },
   { id: 'models', slug: 'modellen', world: 'desk', panel: 'section', camera: at('desk', [3.0, 2.5, 1.8], [-0.3, 2.1, 0.6]) },
-  { id: 'demo', slug: 'demo', world: 'desk', panel: 'screen', camera: at('desk', [3.0, 2.08, 0.6], [-0.3, 2.08, 0.6]) },
+  // Demo looks square at the glass (the monitor leans back 4 degrees), so the HTML screen needs no perspective.
+  { id: 'demo', slug: 'demo', world: 'desk', panel: 'screen', camera: at('desk', [2.99, 2.313, 0.592], [-0.302, 2.083, 0.592]) },
   { id: 'security', slug: 'beveiliging', world: 'desk', panel: 'section', camera: at('desk', [5, 3.2, 4.6], [0, 1.8, 0]) },
   { id: 'injection', slug: 'verborgen-opdracht', world: 'desk', panel: 'section', camera: at('desk', [3.4, 2.6, 2.4], [-0.3, 2.0, 0.4]) },
   { id: 'quantum', slug: 'quantum', world: 'quantum', panel: 'section', camera: at('quantum', [1.9, 1.5, 7.4], [0, 1.6, 0]), light: 0.15 },

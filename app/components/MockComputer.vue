@@ -2,7 +2,7 @@
 import { MOCK_HEIGHT, MOCK_WIDTH } from '~/utils/screenQuad'
 
 // Simulated computer on the 3D monitor (PLAN-v3 section 3). Our own desktop style, clearly labelled as a simulation.
-// Designed at 1280 x 704, then warped onto the monitor's glass with the transform from the 3D stage.
+// Designed at 1280 x 704, then scaled onto the monitor's glass with the transform from the 3D stage.
 const screenTransform = useState<string | null>('mock-screen-transform', () => null)
 const { stage, phase, progress, run, openStage } = useMockComputer()
 const { messages } = useLocale()
@@ -15,11 +15,6 @@ const frameStyle = computed(() => screenTransform.value
       width: `${MOCK_WIDTH}px`,
       height: `${MOCK_HEIGHT}px`,
       transform: screenTransform.value,
-      // Safari paints text under a perspective matrix3d with clipped glyphs (squashed lines) unless the element
-      // has its own compositing layer: rasterize it flat, then let the GPU warp it.
-      willChange: 'transform',
-      backfaceVisibility: 'hidden' as const,
-      WebkitBackfaceVisibility: 'hidden' as const,
     }
   : undefined)
 
